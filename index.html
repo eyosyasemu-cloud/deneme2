@@ -1,0 +1,1230 @@
+ <!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GastroAI | Yapay Zeka Destekli Restoran</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #e74c3c;
+            --accent: #f39c12;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --text: #333;
+            --background: #fff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text);
+            background-color: var(--background);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: var(--primary);
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-align: center;
+            margin-top: 70px;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #c0392b;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        /* Sections */
+        .section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: #777;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* About Section */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        /* AI Features */
+        .ai-features {
+            background-color: var(--light);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+        
+        /* Menu Section */
+        .menu-filters {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            background: none;
+            border: none;
+            padding: 8px 20px;
+            margin: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn.active {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .menu-item {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .menu-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .menu-item-content {
+            padding: 20px;
+        }
+        
+        .menu-item-title {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .menu-item h3 {
+            font-size: 1.2rem;
+        }
+        
+        .price {
+            color: var(--secondary);
+            font-weight: 600;
+        }
+        
+        /* AI Recommendation */
+        .ai-recommendation {
+            background: linear-gradient(135deg, var(--primary) 0%, #34495e 100%);
+            color: white;
+            padding: 50px 0;
+            text-align: center;
+        }
+        
+        .recommendation-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .mood-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+        
+        .mood-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+            border-radius: 30px;
+            transition: all 0.3s;
+        }
+        
+        .mood-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .recommendation-result {
+            background: white;
+            color: var(--text);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: left;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            background-color: var(--light);
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .testimonial-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-image {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 15px;
+        }
+        
+        .author-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* Contact Section */
+        .contact-container {
+            display: flex;
+            gap: 50px;
+        }
+        
+        .contact-info {
+            flex: 1;
+        }
+        
+        .contact-form {
+            flex: 1;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .info-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: var(--secondary);
+            font-size: 1.2rem;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .form-group textarea {
+            height: 150px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* AI Chatbot */
+        .chatbot-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        
+        .chatbot-btn {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--secondary) 0%, #c0392b 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(231, 76, 60, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(231, 76, 60, 0);
+            }
+        }
+        
+        .chatbot-window {
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            width: 350px;
+            height: 400px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .chatbot-header {
+            background: linear-gradient(135deg, var(--primary) 0%, #34495e 100%);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-weight: 500;
+        }
+        
+        .chatbot-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .message {
+            padding: 10px 15px;
+            border-radius: 18px;
+            max-width: 80%;
+        }
+        
+        .bot-message {
+            background-color: #f1f3f5;
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+        }
+        
+        .user-message {
+            background: linear-gradient(135deg, var(--secondary) 0%, #c0392b 100%);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+        }
+        
+        .chatbot-input {
+            display: flex;
+            padding: 10px;
+            border-top: 1px solid #eee;
+        }
+        
+        .chatbot-input input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            outline: none;
+        }
+        
+        .chatbot-input button {
+            margin-left: 10px;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 10px 15px;
+            cursor: pointer;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .contact-container {
+                flex-direction: column;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: var(--primary);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 10px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .section {
+                padding: 60px 0;
+            }
+            
+            .chatbot-window {
+                width: 300px;
+                right: -50%;
+                transform: translateX(-50%);
+            }
+        }
+
+        /* Düzenleme İpuçları */
+        .edit-tips {
+            position: fixed;
+            top: 80px;
+            left: 20px;
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            z-index: 999;
+            max-width: 300px;
+            display: none;
+        }
+        
+        .edit-tips h3 {
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+        
+        .edit-tips ul {
+            padding-left: 20px;
+        }
+        
+        .edit-tips li {
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        .show-tips-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+    <!-- Düzenleme İpuçları -->
+    <button class="show-tips-btn" onclick="toggleTips()">
+        <i class="fas fa-question"></i>
+    </button>
+    
+    <div class="edit-tips" id="editTips">
+        <h3>Düzenleme İpuçları</h3>
+        <ul>
+            <li>Metinleri değiştirmek için HTML içinde arama yapıp düzenleyin</li>
+            <li>Renkleri değiştirmek için :root bölümündeki değişkenleri düzenleyin</li>
+            <li>Resimleri değiştirmek için img src değerlerini güncelleyin</li>
+            <li>Menü öğelerini düzenlemek için menu-grid bölümünü bulun</li>
+            <li>İletişim bilgilerini değiştirmek için contact-info bölümünü bulun</li>
+        </ul>
+    </div>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <i class="fas fa-utensils"></i>GastroAI
+            </a>
+            
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-links">
+                <li><a href="#home">Ana Sayfa</a></li>
+                <li><a href="#about">Hakkımızda</a></li>
+                <li><a href="#menu">Menü</a></li>
+                <li><a href="#ai">AI Özellikler</a></li>
+                <li><a href="#contact">İletişim</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Yapay Zeka ile Lezzetin Geleceği</h1>
+            <p>GastroAI, geleneksel lezzetleri yapay zeka ile harmanlayarak size eşsiz bir deneyim sunar.</p>
+            <a href="#menu" class="btn">Menüyü Keşfet</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Hakkımızda</h2>
+                <p>GastroAI, yapay zeka destekli mutfağı ile geleneksel lezzetleri modern tekniklerle birleştirir.</p>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>20 Yıllık Deneyim, Teknoloji ile Buluştu</h3>
+                    <p>2003 yılında kurulan restoranımız, 2023'te yapay zeka teknolojileri ile donatılarak GastroAI'a dönüştü. Şeflerimiz ve yapay zeka sistemlerimiz, size en özel lezzetleri sunmak için birlikte çalışıyor.</p>
+                    <p>Menümüz, geleneksel tarifleri yapay zeka analizi ile optimize edilerek oluşturuldu. Her bir yemek, binlerce farklı veri noktası analiz edilerek mükemmel lezzet dengesi yakalanacak şekilde tasarlandı.</p>
+                    <a href="#ai" class="btn">AI Teknolojilerimiz</a>
+                </div>
+                
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-4.0.3" alt="Restoran iç mekan">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Features Section -->
+    <section id="ai" class="section ai-features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Yapay Zeka Özelliklerimiz</h2>
+                <p>GastroAI, yapay zeka teknolojilerini mutfağa entegre ederek eşsiz bir deneyim sunar.</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>AI Menü Optimizasyonu</h3>
+                    <p>Yapay zeka destekli menümüz, binlerce lezzet kombinasyonunu analiz ederek mükemmel dengeyi yakalar.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Kişiselleştirilmiş Öneriler</h3>
+                    <p>Damak zevkinize uygun yemekleri AI asistanımız size özel olarak önerir.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>Akıllı Sipariş Sistemi</h3>
+                    <p>Yapay zeka, siparişlerinizi analiz ederek şeflere en iyi pişirme yöntemleri konusunda yardımcı olur.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Menümüz</h2>
+                <p>Yapay zeka optimizasyonu ile hazırlanan eşsiz lezzetler</p>
+            </div>
+            
+            <div class="menu-filters">
+                <button class="filter-btn active" data-filter="all">Hepsi</button>
+                <button class="filter-btn" data-filter="baslangic">Başlangıçlar</button>
+                <button class="filter-btn" data-filter="ana-yemek">Ana Yemekler</button>
+                <button class="filter-btn" data-filter="tatli">Tatlılar</button>
+                <button class="filter-btn" data-filter="icecek">İçecekler</button>
+            </div>
+            
+            <div class="menu-grid">
+                <div class="menu-item" data-category="ana-yemek">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3" alt="Truffle Mantarlı Spagetti">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>Truffle Mantarlı Spagetti</h3>
+                            <span class="price">₺175</span>
+                        </div>
+                        <p>Özel truffle sosu ve yerli mantarlarla hazırlanan nefis bir makarna.</p>
+                    </div>
+                </div>
+                
+                <div class="menu-item" data-category="baslangic">
+                    <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?ixlib=rb-4.0.3" alt="Avokado Salatası">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>Avokado Salatası</h3>
+                            <span class="price">₺120</span>
+                        </div>
+                        <p>Taze avokado, nar ekşisi ve organik yeşilliklerle hazırlanan sağlıklı salata.</p>
+                    </div>
+                </div>
+                
+                <div class="menu-item" data-category="ana-yemek">
+                    <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?ixlib=rb-4.0.3" alt="Kuzu Tandır">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>Kuzu Tandır</h3>
+                            <span class="price">₺280</span>
+                        </div>
+                        <p>18 saat özel baharatlarla marine edilmiş kuzu etinin tandırda slow cooked pişirilmesi.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Recommendation Section -->
+    <section class="ai-recommendation">
+        <div class="container recommendation-container">
+            <h2>AI Menü Asistanı</h2>
+            <p>Ruh halinize göre yemek önermemizi ister misiniz? Bugün canınız ne çekiyor?</p>
+            
+            <div class="mood-buttons">
+                <button class="mood-btn" data-mood="hafif">Hafif bir şeyler</button>
+                <button class="mood-btn" data-mood="doyurucu">Doyurucu bir yemek</button>
+                <button class="mood-btn" data-mood="et">Et severler için</button>
+                <button class="mood-btn" data-mood="vegan">Vejetaryen/vegan</button>
+                <button class="mood-btn" data-mood="tatli">Tatlı bir kaçamak</button>
+            </div>
+            
+            <div class="recommendation-result">
+                <h4>AI Öneriniz:</h4>
+                <p id="recommendation-text">Lütfen bir ruh hali seçin, size en uygun yemeği önerelim!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>Müşteri Yorumları</h2>
+                <p>Misafirlerimizin GastroAI deneyimleri</p>
+            </div>
+            
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "Yapay zeka önerisiyle denediğim mantarlı risotto harikaydı! Hayatımda yediğim en lezzetli risotto diyebilirim."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-image">
+                            <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Ayşe Yılmaz">
+                        </div>
+                        <div>
+                            <h4>Ayşe Yılmaz</h4>
+                            <p>İş Kadını</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "AI asistanın önerdiği yemekler tam damak zevkime uygun. Artık sadece GastroAI'da yemek yiyorum!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-image">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Mehmet Kaya">
+                        </div>
+                        <div>
+                            <h4>Mehmet Kaya</h4>
+                            <p>Teknoloji Yazarı</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>İletişim</h2>
+                <p>Bize ulaşın, sorularınızı yanıtlayalım</p>
+            </div>
+            
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h4>Adres</h4>
+                            <p>Bağdat Caddesi No:123, Kadıköy/İstanbul</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <h4>Telefon</h4>
+                            <p>(0216) 345 67 89</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h4>E-posta</h4>
+                            <p>info@gastroai.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div>
+                            <h4>Çalışma Saatleri</h4>
+                            <p>Pazartesi-Cuma: 10:00 - 23:00<br>
+                            Cumartesi-Pazar: 09:00 - 00:00</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Adınız Soyadınız</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">E-posta Adresiniz</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Mesajınız</label>
+                            <textarea id="message" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn">Gönder</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>GastroAI</h3>
+                    <p>Yapay zeka ile geleneksel lezzetleri birleştiren eşsiz restoran deneyimi.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-tripadvisor"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Hızlı Erişim</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Ana Sayfa</a></li>
+                        <li><a href="#about">Hakkımızda</a></li>
+                        <li><a href="#menu">Menü</a></li>
+                        <li><a href="#ai">AI Özellikler</a></li>
+                        <li><a href="#contact">İletişim</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>İletişim</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> Bağdat Caddesi No:123, Kadıköy/İstanbul</li>
+                        <li><i class="fas fa-phone"></i> (0216) 345 67 89</li>
+                        <li><i class="fas fa-envelope"></i> info@gastroai.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2023 GastroAI. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AI Chatbot -->
+    <div class="chatbot-container">
+        <div class="chatbot-btn">
+            <i class="fas fa-robot"></i>
+        </div>
+        
+        <div class="chatbot-window">
+            <div class="chatbot-header">
+                AI Asistan
+            </div>
+            
+            <div class="chatbot-messages">
+                <div class="message bot-message">
+                    Merhaba! GastroAI'a hoş geldiniz. Size nasıl yardımcı olabilirim?
+                </div>
+            </div>
+            
+            <div class="chatbot-input">
+                <input type="text" placeholder="Bir mesaj yazın...">
+                <button><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+        
+        // Menu Filtering
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const menuItems = document.querySelectorAll('.menu-item');
+        
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                
+                // Add active class to clicked button
+                button.classList.add('active');
+                
+                // Get filter value
+                const filterValue = button.getAttribute('data-filter');
+                
+                // Show/hide menu items based on filter
+                menuItems.forEach(item => {
+                    if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // AI Recommendation
+        const moodButtons = document.querySelectorAll('.mood-btn');
+        const recommendationText = document.getElementById('recommendation-text');
+        
+        moodButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const mood = button.getAttribute('data-mood');
+                let recommendation = '';
+                
+                switch(mood) {
+                    case 'hafif':
+                        recommendation = 'Hafif bir öğün için <strong>Avokado Salatası</strong> veya <strong>Zeytinyağlı Enginar</strong> önerebilirim. Yanında taze sıkılmış meyve suyu harika gidecektir.';
+                        break;
+                    case 'doyurucu':
+                        recommendation = 'Doyurucu bir yemek için <strong>Kuzu Tandır</strong> veya <strong>Özel Kıymalı Pide</strong> öneririm. Yanında mevsim salata ve ayran harika bir seçim olacaktır.';
+                        break;
+                    case 'et':
+                        recommendation = 'Et severler için önerim: <strong>Kuzu Tandır</strong>, <strong>Dana Şiş</strong> veya <strong>Özel Marineli Pirzola</strong>. Tüm et yemeklerimiz yerli çiftliklerden tedarik edilen organik etlerden hazırlanmaktadır.';
+                        break;
+                    case 'vegan':
+                        recommendation = 'Vegan/vejetaryen seçeneklerimiz: <strong>Avokado Salatası</strong>, <strong>Grilled Sebze Tabağı</strong>, ve özel hazırlanmış <strong>Mantarlı Bulgur Pilavı</strong>. Ayrıca her gün değişen vegan çorba seçeneğimiz de mevcuttur.';
+                        break;
+                    case 'tatli':
+                        recommendation = 'Tatlı kaçamak için: <strong>Geleneksel Baklava</strong>, <strong>Fırında Sütlaç</strong> veya <strong>Özel Çikolatalı Fondü</strong> önerebilirim. Türk kahvesi ile mükemmel gideceklerdir.';
+                        break;
+                    default:
+                        recommendation = 'Lütfen bir ruh hali seçin, size en uygun yemeği önerelim!';
+                }
+                
+                recommendationText.innerHTML = recommendation;
+            });
+        });
+        
+        // Chatbot Functionality
+        const chatbotBtn = document.querySelector('.chatbot-btn');
+        const chatbotWindow = document.querySelector('.chatbot-window');
+        const chatInput = document.querySelector('.chatbot-input input');
+        const chatSendBtn = document.querySelector('.chatbot-input button');
+        const chatMessages = document.querySelector('.chatbot-messages');
+        
+        chatbotBtn.addEventListener('click', () => {
+            chatbotWindow.style.display = chatbotWindow.style.display === 'flex' ? 'none' : 'flex';
+        });
+        
+        function addMessage(message, isUser) {
+            const messageDiv = document.createElement('div');
+            messageDiv.classList.add('message');
+            messageDiv.classList.add(isUser ? 'user-message' : 'bot-message');
+            messageDiv.textContent = message;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+        
+        function handleUserMessage() {
+            const message = chatInput.value.trim();
+            if (message === '') return;
+            
+            addMessage(message, true);
+            chatInput.value = '';
+            
+            // Simple AI response simulation
+            setTimeout(() => {
+                let botResponse = '';
+                
+                if (message.includes('menü') || message.includes('yemek') || message.includes('yemekler')) {
+                    botResponse = 'Menümüzde geleneksel Türk mutfağından modern dünya mutfağına birçok seçenek bulunmaktadır. Özellikle Truffle Mantarlı Spagetti ve Kuzu Tandır önerilerimiz arasındadır.';
+                } else if (message.includes('rezervasyon') || message.includes('randavu') || message.includes('yer ayır')) {
+                    botResponse = 'Rezervasyon için lütfen (0216) 345 67 89 numaralı telefonu arayabilirsiniz. Şu an online rezervasyon sistemimiz aktif değildir.';
+                } else if (message.includes('açılış') || message.includes('saat') || message.includes('kapanış')) {
+                    botResponse = 'Pazartesi-Cuma 10:00-23:00, Cumartesi-Pazar 09:00-00:00 saatleri arasında hizmet vermekteyiz.';
+                } else if (message.includes('adres') || message.includes('konum') || message.includes('nerede')) {
+                    botResponse = 'Bağdat Caddesi No:123, Kadıköy/İstanbul adresinde bulunmaktayız. Konum bilgileri için iletişim sayfamıza göz atabilirsiniz.';
+                } else if (message.includes('vegan') || message.includes('vejetaryen')) {
+                    botResponse = 'Menümüzde birkaç vegan ve vejetaryen seçeneği bulunmaktadır. Avokado Salatası ve özel hazırlanmış sebze yemeklerimiz mevcuttur. Detaylı bilgi için personelimizle görüşebilirsiniz.';
+                } else {
+                    botResponse = 'Size nasıl yardımcı olabilirim? Menü, çalışma saatleri, adres veya diğer konularda sorularınızı yanıtlayabilirim.';
+                }
+                
+                addMessage(botResponse, false);
+            }, 1000);
+        }
+        
+        chatSendBtn.addEventListener('click', handleUserMessage);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                handleUserMessage();
+            }
+        });
+        
+        // Form Submission
+        const contactForm = document.getElementById('contactForm');
+        
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Mesajınız için teşekkürler! En kısa sürede sizinle iletişime geçeceğiz.');
+            contactForm.reset();
+        });
+        
+        // Smooth Scrolling for Navigation Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    navLinks.classList.remove('active');
+                }
+            });
+        });
+        
+        // Düzenleme İpuçları
+        function toggleTips() {
+            const tips = document.getElementById('editTips');
+            tips.style.display = tips.style.display === 'block' ? 'none' : 'block';
+        }
+        
+        // Sayfa yüklendiğinde AI mesajı
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(function() {
+                addMessage("Bugünkü özel menümüzde Karadeniz usulü hamsi ve taze balık çeşitlerimiz mevcuttur. Bilgi almak ister misiniz?", false);
+            }, 3000);
+        });
+    </script>
+</body>
+</html>
